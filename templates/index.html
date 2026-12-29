@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SMS and Email Spam Detection</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #cccccc;
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        select {
+            width: 95%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            width: 95%;
+            height: 130px;
+            padding: 12px;
+            margin: 20px 0;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2457a7;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #173c78;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #eaf3ff;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SMS and Email Spam Detection</h1>
+
+    <p>Select the type of message you want to check.</p>
+
+    <form method="POST">
+
+        <select name="message_type">
+            <option value="sms"
+                {% if message_type == "sms" %}selected{% endif %}>
+                SMS Message
+            </option>
+
+            <option value="email"
+                {% if message_type == "email" %}selected{% endif %}>
+                Email Message
+            </option>
+        </select>
+
+        <textarea
+            name="message"
+            placeholder="Enter your SMS or Email message here..."
+            required>{{ message }}</textarea>
+
+        <br>
+
+        <button type="submit">Check Message</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>Prediction Results</h2>
+
+        {% for model, result in prediction.items() %}
+
+            <p>
+                <strong>{{ model }}:</strong>
+                {{ result }}
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
